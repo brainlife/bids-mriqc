@@ -1,0 +1,28 @@
+{
+  "name": "mriqc",
+  "image": "nipreps/mriqc",
+  "tag": "26.1.1",
+  "command": "mriqc",
+  "extra_args": [
+    "--no-sub"
+  ],
+  "outputs": [
+    {
+      "datatype": "5e56dc330f7fa604cc3cc291",
+      "desc": "MRIQC report ({suffix})",
+      "tags": [
+        "mriqc"
+      ],
+      "files": [
+        {
+          "id": "index",
+          "regex": "^sub-(?P<sub>[A-Za-z0-9]+)(?:_ses-(?P<ses>[A-Za-z0-9]+))?(?:_[a-z]+-[A-Za-z0-9]+)*_(?P<suffix>T1w|T2w|bold)\\.html$"
+        },
+        {
+          "id": "html",
+          "template": "sub-{sub}/figures"
+        }
+      ]
+    }
+  ]
+}

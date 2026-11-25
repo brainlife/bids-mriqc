@@ -1,0 +1,55 @@
+{
+  "spec": "brainlife-app/2.0",
+  "name": "MRIQC (BIDS App) 26.1.1",
+  "version": "26.1.1",
+  "summary": "Image quality metrics and visual reports for T1w, T2w and BOLD MRI, run as the MRIQC BIDS App.",
+  "kind": "bids-app",
+  "topics": [
+    "bids-app",
+    "mriqc"
+  ],
+  "inputs": [
+    {
+      "id": "t1w",
+      "datatype": "58c33bcee13a50849b25879a",
+      "optional": true,
+      "multi": false
+    },
+    {
+      "id": "t2w",
+      "datatype": "594c0325fa1d2e5a1f0beda5",
+      "optional": true,
+      "multi": false
+    },
+    {
+      "id": "bold",
+      "datatype": "59b685a08e5d38b0b331ddc5",
+      "optional": true,
+      "multi": false
+    }
+  ],
+  "outputs": [
+    {
+      "datatype": "5e56dc330f7fa604cc3cc291",
+      "description": "MRIQC report ({suffix})"
+    }
+  ],
+  "parameters": [],
+  "runtime": {
+    "container": "nipreps/mriqc:26.1.1",
+    "resources": {
+      "cpus": 8,
+      "memory_gb": 32,
+      "walltime_hours": 12
+    }
+  },
+  "bids": {
+    "upstream": "https://github.com/nipreps/mriqc",
+    "image": "nipreps/mriqc:26.1.1",
+    "version": "26.1.1",
+    "analysis_level": "participant"
+  },
+  "citations": [
+    "Esteban O, Birman D, Schaer M, Koyejo OO, Poldrack RA, Gorgolewski KJ (2017). MRIQC: Advancing the automatic prediction of image quality in MRI from unseen sites. PLoS ONE 12(9):e0184661. doi:10.1371/journal.pone.0184661"
+  ]
+}
