@@ -6,17 +6,19 @@
    config._derivatives.subjects, writing to `derivatives/`. brainlife copies that folder to
    the project's storage at config._derivatives.path.
 3. List the outputs that match brainlife datatypes (bidsapp.json "outputs") in product.json
-   ("derivatives_datasets"); brainlife registers them as data objects pointing into the copied
-   folder. Everything else stays in the project's file system.
+   ("derivatives_datasets"), with the BIDS walker from pybrainlife (bids_walker.py, a pinned
+   copy); brainlife registers them as data objects pointing into the copied folder. Everything
+   else stays in the project's file system.
 
 Python standard library only.
 """
 import json
 import os
 import pathlib
-import re
 import subprocess
 import sys
+
+import bids_walker
 
 DESCRIPTION = {"Name": "brainlife.io inputs", "BIDSVersion": "1.11.2", "DatasetType": "raw",
                "GeneratedBy": [{"Name": "brainlife.io bl2bids"}]}
@@ -46,36 +48,6 @@ def run_app(spec, subjects):
     subprocess.run(cmd, check=True)
 
 
-def _fill(text, groups):
-    return text.format(**{k: v for k, v in groups.items() if v is not None})
-
-
-def map_outputs(spec, root="derivatives"):
-    """One entry per match of each output's primary regex, with its other files if they exist."""
-    root = pathlib.Path(root)
-    found = sorted(p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file())
-    entries = []
-    for out in spec.get("outputs", []):
-        primary, others = out["files"][0], out["files"][1:]
-        pattern = re.compile(primary["regex"])
-        for rel in found:
-            m = pattern.match(rel)
-            if not m:
-                continue
-            groups = m.groupdict()
-            files = [{"id": primary["id"], "path": rel}]
-            for f in others:
-                path = _fill(f["template"], groups)
-                if (root / path).exists():
-                    files.append({"id": f["id"], "path": path})
-            meta = {"subject": groups["sub"]}
-            if groups.get("ses"):
-                meta["session"] = groups["ses"]
-            entries.append({"datatype": out["datatype"], "desc": _fill(out.get("desc", ""), groups),
-                            "meta": meta, "tags": list(out.get("tags", [])), "files": files})
-    return entries
-
-
 def write_product(entries):
     path = pathlib.Path("product.json")
     product = json.loads(path.read_text()) if path.exists() else {}
@@ -91,7 +63,7 @@ def main():
         fail("This App needs config._derivatives with the subjects to process (set by brainlife.io).")
     stage_inputs()
     run_app(spec, d["subjects"])
-    entries = map_outputs(spec)
+    entries = bids_walker.to_product(bids_walker.walk_derivatives("derivatives", spec.get("outputs", [])))
     write_product(entries)
     print(f"{len(entries)} outputs mapped to brainlife datatypes; the rest stays in derivatives/")
 

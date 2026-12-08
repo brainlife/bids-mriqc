@@ -8,29 +8,40 @@
     "bids-app",
     "mriqc"
   ],
+  "registry": {
+    "github": "brainlife/bids-mriqc",
+    "branch": "v26.1.1"
+  },
   "inputs": [
     {
       "id": "t1w",
-      "datatype": "58c33bcee13a50849b25879a",
+      "datatype": "neuro/anat/t1w",
       "optional": true,
-      "multi": false
+      "multi": false,
+      "description": "neuro/anat/t1w, staged as BIDS for MRIQC",
+      "config_keys": []
     },
     {
       "id": "t2w",
-      "datatype": "594c0325fa1d2e5a1f0beda5",
+      "datatype": "neuro/anat/t2w",
       "optional": true,
-      "multi": false
+      "multi": false,
+      "description": "neuro/anat/t2w, staged as BIDS for MRIQC",
+      "config_keys": []
     },
     {
       "id": "bold",
-      "datatype": "59b685a08e5d38b0b331ddc5",
+      "datatype": "neuro/func/task",
       "optional": true,
-      "multi": false
+      "multi": false,
+      "description": "neuro/func/task, staged as BIDS for MRIQC",
+      "config_keys": []
     }
   ],
   "outputs": [
     {
-      "datatype": "5e56dc330f7fa604cc3cc291",
+      "id": "report-html",
+      "datatype": "report/html",
       "description": "MRIQC report ({suffix})"
     }
   ],
@@ -50,6 +61,9 @@
     "analysis_level": "participant"
   },
   "citations": [
-    "Esteban O, Birman D, Schaer M, Koyejo OO, Poldrack RA, Gorgolewski KJ (2017). MRIQC: Advancing the automatic prediction of image quality in MRI from unseen sites. PLoS ONE 12(9):e0184661. doi:10.1371/journal.pone.0184661"
+    {
+      "doi": "10.1371/journal.pone.0184661",
+      "text": "Esteban O, Birman D, Schaer M, Koyejo OO, Poldrack RA, Gorgolewski KJ (2017). MRIQC: Advancing the automatic prediction of image quality in MRI from unseen sites. PLoS ONE 12(9):e0184661. doi:10.1371/journal.pone.0184661"
+    }
   ]
 }
